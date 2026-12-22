@@ -1,0 +1,56 @@
+name: NumberBar
+options:
+  bundleIdPrefix: io.github.numberbar
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  NumberBar:
+    type: application
+    platform: iOS
+    sources: [App]
+    scheme: {}
+    dependencies:
+      - target: Keyboard
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.numberbar
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    info:
+      path: build/generated/App-Info.plist
+      properties:
+        CFBundleDisplayName: Number Bar
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+  Keyboard:
+    type: app-extension
+    platform: iOS
+    sources: [Keyboard, Core]
+    settings:
+      base:
+        # has to start with the app's identifier
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.numberbar.keyboard
+    info:
+      path: build/generated/Keyboard-Info.plist
+      properties:
+        CFBundleDisplayName: Number Bar
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.keyboard-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).KeyboardViewController
+          NSExtensionAttributes:
+            IsASCIICapable: true
+            PrefersRightToLeft: false
+            PrimaryLanguage: en-US
+            RequestsOpenAccess: false
