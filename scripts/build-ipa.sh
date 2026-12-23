@@ -6,14 +6,9 @@ cd "$(dirname "$0")/.."
 mkdir -p build/generated artifacts
 xcodegen generate
 
-if ! xcodebuild -project NumberBar.xcodeproj -scheme NumberBar -configuration Release \
+bash scripts/annotate.sh xcodebuild -project NumberBar.xcodeproj -scheme NumberBar -configuration Release \
     -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build/derived \
-    CODE_SIGNING_ALLOWED=NO build > build/xcodebuild.log 2>&1; then
-    # shows the errors on the run page
-    grep -E "error:" build/xcodebuild.log | sort -u | head -20 | sed 's/^/::error::/' || true
-    tail -60 build/xcodebuild.log
-    exit 1
-fi
+    CODE_SIGNING_ALLOWED=NO build
 
 app=build/derived/Build/Products/Release-iphoneos/NumberBar.app
 rm -rf build/Payload artifacts/NumberBar-unsigned.ipa

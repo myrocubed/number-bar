@@ -15,10 +15,13 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - name: Test typing logic
-        run: swift test
+        run: bash scripts/annotate.sh swift test
+      # still builds when a test fails, but only uploads when everything passed
       - name: Install XcodeGen
+        if: ${{ !cancelled() }}
         run: which xcodegen || brew install xcodegen
       - name: Build
+        if: ${{ !cancelled() }}
         run: bash scripts/build-ipa.sh
       - uses: actions/upload-artifact@v7
         with:
